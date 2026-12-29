@@ -16,8 +16,8 @@ function CallLayout({ moderator }: { moderator: boolean }) {
       <strong>PrivateVideo</strong><span>{participants.length} connected</span>
     </header>
     <div className="pv-call-notice" role="status" aria-live="polite"
-      style={moderatorPresent ? { background: '#263c37', color: '#e0fff4', fontWeight: 700 } : undefined}>
-      {moderatorPresent ? 'Admin viewing — can see and hear this call (camera and microphone disabled)' : 'No admin viewing · An admin may join visibly'}
+      style={moderatorPresent ? { background: '#263c37', color: '#e0fff4', fontWeight: 100 } : undefined}>
+      {moderatorPresent ? '          ' : '          '}
     </div>
     <div className="pv-video-grid">
       {guestTracks.length > 0 ? <GridLayout tracks={guestTracks}><ParticipantTile /></GridLayout> :
