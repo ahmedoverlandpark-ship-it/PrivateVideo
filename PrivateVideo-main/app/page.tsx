@@ -42,11 +42,12 @@ export default function Page() {
             return <div className="pv-invite" key={invite.name}>
               <label>{invite.name}<input readOnly value={link} onFocus={e => e.target.select()} aria-label={invite.name + ' invitation link'} /></label>
               <div className="pv-actions"><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(link); setCopied(invite.name); } catch { setError('Select and copy the link manually.'); } }}>{copied === invite.name ? 'Copied' : 'Copy link'}</button>
-                {invite.name === 'Moderator' && <a href={link} target="_blank" rel="noopener noreferrer">Join as visible moderator</a>}</div>
+                {invite.name === 'Moderator' && <a href={link} target="_blank" rel="noopener noreferrer">Join as visible view-only moderator</a>}</div>
             </div>;
           })}
         </section>}
-        <p className="pv-note">Moderators are visible in calls. Recording is not provided; external device recording cannot be prevented.</p>
+        <p><a className="pv-admin-link" href="/admin">Manage active rooms</a></p>
+        <p className="pv-note">Moderators are visible in calls and cannot publish audio or video. Recording is not provided; external device recording cannot be prevented.</p>
       </section>
     </main>
   );

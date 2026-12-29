@@ -1,5 +1,6 @@
 import { AccessToken, TrackSource } from 'livekit-server-sdk';
 import { NextRequest, NextResponse } from 'next/server';
+import { participantPolicy } from '@/lib/participant-policy';
 import { verifyInvitation } from '@/lib/private-invites';
 import type { ConnectionDetails } from '@/lib/types';
 
@@ -18,17 +19,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invitation invalid or expired, or consent not provided.' }, { status: 403, headers });
     }
     const token = new AccessToken(key, secret, { identity: invite.identity, name: invite.name, ttl: Math.min(300, invite.exp - now) });
+    const policy = participantPolicy(invite.name);
     token.addGrant({
       room: invite.room,
       roomJoin: true,
-      canSubscribe: true,
-      canPublish: true,
-      canPublishSources: [TrackSource.CAMERA, TrackSource.MICROPHONE],
-      canPublishData: false,
-      canUpdateOwnMetadata: false,
-      roomAdmin: false,
-      roomRecord: false,
-      hidden: false,
+      ...policy,
+      ...(policy.canPublish ? { canPublishSources: [TrackSource.CAMERA, TrackSource.MICROPHONE] } : {}),
     });
     const data: ConnectionDetails = {
       serverUrl, roomName: invite.room, participantName: invite.name, participantToken: await token.toJwt(),

@@ -4,16 +4,17 @@ import { LiveKitRoom, GridLayout, ParticipantTile, ControlBar, RoomAudioRenderer
 import { Track } from 'livekit-client';
 import type { ConnectionDetails } from '@/lib/types';
 
-function CallLayout() {
+function CallLayout({ moderator }: { moderator: boolean }) {
   const tracks = useTracks([{ source: Track.Source.Camera, withPlaceholder: true }]);
   const participants = useParticipants();
   const moderatorPresent = participants.some(p => p.name === 'Moderator');
   return <>
-    <header className="pv-call-header"><strong>PrivateVideo</strong><span>{participants.length} connected · {moderatorPresent ? 'Moderator present' : 'No moderator present'}</span></header>
-    <div className="pv-call-notice" role="status">A moderator may join visibly. No recording is provided. External recording is possible.</div>
+    <header className="pv-call-header"><strong>PrivateVideo</strong><span>{participants.length} connected · {moderatorPresent ? 'Moderator connected (view-only)' : 'No moderator present'}</span></header>
+    <div className="pv-call-notice" role="status">{moderatorPresent ? 'A visible moderator is connected and may see and hear the call. Their camera and microphone are disabled.' : 'A visible moderator may join and see and hear the call.'} No recording is provided; external recording is possible.</div>
     <div className="pv-video-grid"><GridLayout tracks={tracks}><ParticipantTile /></GridLayout></div>
     <RoomAudioRenderer />
-    <ControlBar controls={{ microphone: true, camera: true, screenShare: false, chat: false, leave: true }} />
+    {moderator && <div className="pv-call-notice">You are the visible moderator. Your camera and microphone are disabled.</div>}
+    <ControlBar controls={{ microphone: !moderator, camera: !moderator, screenShare: false, chat: false, leave: true }} />
   </>;
 }
 
@@ -45,7 +46,7 @@ export function PageClientImpl({ roomName }: { roomName: string }) {
     <LiveKitRoom className="pv-call" token={details.participantToken} serverUrl={details.serverUrl}
       connect={true} audio={false} video={false} onDisconnected={() => setEnded(true)}
       onError={() => { setError('Connection failed. Please reopen your invitation.'); setEnded(true); }}>
-      <CallLayout />
+      <CallLayout moderator={details.participantName === 'Moderator'} />
     </LiveKitRoom>
   );
   return <main className="pv-page"><section className="pv-panel">
@@ -53,8 +54,8 @@ export function PageClientImpl({ roomName }: { roomName: string }) {
     <h1>{ended ? 'Call ended' : 'Join your private call'}</h1>
     {ended ? <p>To reconnect, reopen your original invitation.</p> : <>
       <p>No account or real name is needed. Your microphone and camera start off.</p>
-      <div className="pv-disclosure"><strong>Before joining</strong><p>A moderator may join and see or hear the call. Their tile and moderator status are visible to everyone. The service does not provide recording, but cannot prevent screenshots or external recording. Do not share private contact details or record others without permission.</p></div>
-      <label className="pv-consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /> I understand and agree to these conditions.</label>
+      <div className="pv-disclosure"><strong>Before joining</strong><p>A moderator may join and see and hear the call. Their presence is always indicated to everyone, and their microphone and camera are disabled. The service does not provide recording, but cannot prevent screenshots or external recording. Do not share private contact details or record others without permission.</p></div>
+      <label className="pv-consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /> I agree to the disclosed live moderation and understand the recording limitations.</label>
       <button className="pv-primary" disabled={!ready || !invite || !consent || busy} onClick={join}>{busy ? 'Joining…' : 'Join call'}</button>
       {ready && !invite && <p role="alert" className="pv-error">A valid individual invitation link is required.</p>}
     </>}

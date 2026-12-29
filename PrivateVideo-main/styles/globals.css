@@ -93,3 +93,16 @@ h2 a {
 .pv-call-header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:14px 18px; background:#182024; }
 .pv-call-notice { padding:8px 16px; background:#26363a; font-size:13px; text-align:center; }
 .pv-video-grid { flex:1; min-height:0; overflow:hidden; }
+
+.pv-admin-link { color:#7de0cb; font-weight:600; }
+.pv-dashboard { width:min(100%, 720px); }
+.pv-dashboard .pv-actions .pv-primary { flex:1; width:auto; }
+.pv-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:24px 0; }
+.pv-metrics > div { border:1px solid #36454c; border-radius:12px; padding:16px; background:#10171a; display:grid; gap:8px; }
+.pv-metrics span { color:#b8c9ce; font-size:14px; }
+.pv-metrics strong { font-size:32px; }
+.pv-room-card { border:1px solid #36454c; border-radius:12px; padding:16px; margin:12px 0; }
+.pv-room-title, .pv-person { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.pv-room-title p { margin:4px 0; font-size:14px; }
+.pv-person { padding:10px 0; border-top:1px solid #36454c; margin-top:10px; }
+.pv-panel .pv-danger { border-color:#a75a5a; color:#ffd2d2; background:#40242a; }
