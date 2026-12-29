@@ -17,9 +17,8 @@ function CallLayout({ moderator }: { moderator: boolean }) {
     </header>
     <div className="pv-call-notice" role="status" aria-live="polite"
       style={moderatorPresent ? { background: '#263c37', color: '#e0fff4', fontWeight: 700 } : undefined}>
-      {moderatorPresent ? '...............' : '               '}
+      {moderatorPresent ? 'Admin viewing — can see and hear this call (camera and microphone disabled)' : 'No admin viewing · An admin may join visibly'}
     </div>
-    <div className="pv-call-notice">No built-in recording; external recording is possible.</div>
     <div className="pv-video-grid">
       {guestTracks.length > 0 ? <GridLayout tracks={guestTracks}><ParticipantTile /></GridLayout> :
         <div style={{ height: '100%', display: 'grid', placeItems: 'center' }}>Waiting for guests…</div>}
